@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Geprek Chicken Premium Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <img src="logo_ayam_geprek-removebg-preview.png" alt="logo">
+            <span>Geprek Chicken Premium Store</span>
+        </div>
+        <nav>
+            <a href="index2.html" class="active">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="kontak.html">Contact</a>
+            <a href="login.html" class="login-btn">Login</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Geprek Chicken Premium Store</h1>
+    <p>Lezat, pedas, dan dibuat dari bahan terbaik</p>
+    <a href="menu.html"><button class="btn">Buka Menu & Pesan</button></a>
+</section>
+
+<!-- SECTION REKAPITULASI & STATISTIK -->
+<section class="stats-container">
+    <div class="stats-box">
+        <h3>Total Pengunjung</h3>
+        <span class="visitor-number" id="visitorCount">127</span>
+        <p>Orang telah berkunjung hari ini.</p>
+    </div>
+
+    <div class="stats-box" style="border: 2px solid #FFD700; max-width: 450px;">
+        <h3>Rincian Omzet per Produk</h3>
+        <div id="productIncomeList" style="text-align: left; margin: 15px 0; font-size: 13px;">
+            <!-- Diisi otomatis oleh JS -->
+        </div>
+        <hr style="border: 0.5px solid rgba(255,255,255,0.2);">
+        <p style="margin-top:10px;">Total Keseluruhan:</p>
+        <span class="income-amount" id="totalIncomeDisplay" style="color: #FFD700;">Rp 0</span>
+        <button class="btn-reset" onclick="resetLaporan()">Reset Data</button>
+    </div>
+
+    <div class="stats-box">
+        <h3>Produk Terlaris (Pcs)</h3>
+        <div id="chartList"></div>
+    </div>
+</section>
+
+<!-- SECTION KENAPA MEMILIH KAMI (KONTEN TETAP ADA) -->
+<section class="why-choose-us">
+    <h2>Kenapa Memilih Kami?</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div style="font-size: 40px; margin-bottom: 10px;">🍗</div>
+            <h3>Rasa Premium</h3>
+            <p>Menggunakan bumbu rempah rahasia yang meresap hingga ke dalam daging ayam yang krispi.</p>
+        </div>
+        <div class="feature-card">
+            <div style="font-size: 40px; margin-bottom: 10px;">💰</div>
+            <h3>Harga Pelajar</h3>
+            <p>Kualitas restoran bintang lima namun dengan harga yang tetap bersahabat di kantong.</p>
+        </div>
+        <div class="feature-card">
+            <div style="font-size: 40px; margin-bottom: 10px;">🚀</div>
+            <h3>Pelayanan Cepat</h3>
+            <p>Pesanan melalui WhatsApp langsung terhubung ke dapur kami secepat kilat.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <!-- Kolom 1: Nama Toko -->
+        <div class="footer-col">
+            <h3 style="color: #FFD700;">Geprek Chicken Premium Store</h3>
+            <p>Menyajikan kualitas rasa premium untuk semua pelanggan.</p>
+        </div>
+        
+        <!-- Kolom 2: Navigasi Cepat -->
+        <div class="footer-col">
+            <h3>Navigasi</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><a href="index2.html" style="color: #ddd; text-decoration: none;">Home</a></li>
+                <li><a href="menu.html" style="color: #ddd; text-decoration: none;">Menu</a></li>
+                <li><a href="kontak.html" style="color: #ddd; text-decoration: none;">Contact</a></li>
+            </ul>
+        </div>
+        
+        <!-- Kolom 3: Alamat -->
+        <div class="footer-col">
+            <h3>Lokasi</h3>
+            <p>Jl. KH Ahmad Dahlan, Dusun Tambakrejo RT 003 RW 002</p>
+        </div>
+    </div>
+    
+    <!-- Bagian Hak Cipta -->
+    <div class="footer-bottom">
+        <p>© 2026 Geprek Chicken Premium Store | Dibuat oleh Febri</p>
+    </div>
+</footer>
+
+<script>
+    window.onload = function() {
+        const totalIncome = parseInt(localStorage.getItem('totalPendapatan')) || 0;
+        document.getElementById('totalIncomeDisplay').innerText = "Rp " + totalIncome.toLocaleString('id-ID');
+
+        let produkArr = [
+            { nama: 'Original', id: 'sold-orig' },
+            { nama: 'Keju', id: 'sold-keju' },
+            { nama: 'Mozza', id: 'sold-mozza' },
+            { nama: 'Matah', id: 'sold-matah' },
+            { nama: 'BBQ', id: 'sold-bbq' },
+            { nama: 'Blackp.', id: 'sold-bp' },
+            { nama: 'Ijo', id: 'sold-ijo' },
+            { nama: 'Telur Asin', id: 'sold-egg' }
+        ];
+
+        const incomeListContainer = document.getElementById('productIncomeList');
+        const chartList = document.getElementById('chartList');
+        incomeListContainer.innerHTML = '';
+        chartList.innerHTML = '';
+
+        produkArr.forEach(p => p.terjual = parseInt(localStorage.getItem(p.id)) || 0);
+        let maxVal = Math.max(...produkArr.map(p => p.terjual)) || 10;
+
+        produkArr.forEach(p => {
+            let pIncome = parseInt(localStorage.getItem("income-" + p.id)) || 0;
+            incomeListContainer.innerHTML += `
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                    <span>${p.nama}:</span>
+                    <span style="color:#25D366; font-weight:bold;">Rp ${pIncome.toLocaleString('id-ID')}</span>
+                </div>`;
+
+            let height = (p.terjual / maxVal) * 100;
+            if(p.terjual === 0) height = 5;
+            chartList.innerHTML += `
+                <div class="chart-item">
+                    <span class="count-label">${p.terjual}</span>
+                    <div class="bar-bg-vertical"><div class="bar-fill-vertical" style="height: ${height}%"></div></div>
+                    <div class="chart-label-vertical">${p.nama}</div>
+                </div>`;
+        });
+    };
+
+    function resetLaporan() {
+        if(confirm("Hapus semua data rekap?")) { localStorage.clear(); location.reload(); }
+    }
+</script>
+</body>
+</html>

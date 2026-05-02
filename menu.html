@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Ayam Geprek - Geprek Chicken Premium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <img src="logo_ayam_geprek-removebg-preview.png" alt="logo">
+            <span>Geprek Chicken Premium Store</span>
+        </div>
+        <nav id="mainNav">
+            <a href="index2.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="kontak.html">Contact</a>
+            <a href="login.html" class="login-btn">Login</a>
+        </nav>
+    </div>
+</header>
+
+<section class="menu-section">
+    <h2>Menu Favorit</h2>
+    <div class="menu-container">
+        <!-- 1. Original -->
+        <div class="card">
+            <img src="ayam geprek original.png">
+            <h3>Ayam Geprek Original</h3>
+            <div class="harga">Rp 18.000</div>
+            <div class="terjual-label">Terjual: <span id="sold-orig" class="sold-count">0</span></div>
+            <div class="qty-wrapper"><span>Jumlah:</span><input type="number" id="qty-orig" value="1" min="1"></div>
+            <button onclick="pesanWA('Ayam Geprek Original', 18000, 'qty-orig', 'sold-orig')">Pesan Sekarang</button>
+        </div>
+
+        <!-- 2. Keju -->
+        <div class="card">
+            <img src="ayam geprek keju.png">
+            <h3>Ayam Geprek Keju</h3>
+            <div class="harga">Rp 22.000</div>
+            <div class="terjual-label">Terjual: <span id="sold-keju" class="sold-count">0</span></div>
+            <div class="qty-wrapper"><span>Jumlah:</span><input type="number" id="qty-keju" value="1" min="1"></div>
+            <button onclick="pesanWA('Ayam Geprek Keju', 22000, 'qty-keju', 'sold-keju')">Pesan Sekarang</button>
+        </div>
+
+        <!-- 3. Mozarella -->
+        <div class="card">
+            <img src="ayam geprek mozarella.png">
+            <h3>Ayam Geprek Mozarella</h3>
+            <div class="harga">Rp 25.000</div>
+            <div class="terjual-label">Terjual: <span id="sold-mozza" class="sold-count">0</span></div>
+            <div class="qty-wrapper"><span>Jumlah:</span><input type="number" id="qty-mozza" value="1" min="1"></div>
+            <button onclick="pesanWA('Ayam Geprek Mozarella', 25000, 'qty-mozza', 'sold-mozza')">Pesan Sekarang</button>
+        </div>
+
+        <!-- 4. Sambal Matah -->
+        <div class="card">
+            <img src="ayam geprek sambal matah.png">
+            <h3>Ayam Geprek Sambal Matah</h3>
+            <div class="harga">Rp 23.000</div>
+            <div class="terjual-label">Terjual: <span id="sold-matah" class="sold-count">0</span></div>
+            <div class="qty-wrapper"><span>Jumlah:</span><input type="number" id="qty-matah" value="1" min="1"></div>
+            <button onclick="pesanWA('Ayam Geprek Sambal Matah', 23000, 'qty-matah', 'sold-matah')">Pesan Sekarang</button>
+        </div>
+
+        <!-- 5. BBQ -->
+        <div class="card">
+            <img src="ayam geprek bbq.png">
+            <h3>Ayam Geprek BBQ</h3>
+            <div class="harga">Rp 24.000</div>
+            <div class="terjual-label">Terjual: <span id="sold-bbq" class="sold-count">0</span></div>
+            <div class="qty-wrapper"><span>Jumlah:</span><input type="number" id="qty-bbq" value="1" min="1"></div>
+            <button onclick="pesanWA('Ayam Geprek BBQ', 24000, 'qty-bbq', 'sold-bbq')">Pesan Sekarang</button>
+        </div>
+
+        <!-- 6. Blackpepper -->
+        <div class="card">
+            <img src="ayam geprek blackpepper.png">
+            <h3>Ayam Geprek Blackpepper</h3>
+            <div class="harga">Rp 24.000</div>
+            <div class="terjual-label">Terjual: <span id="sold-bp" class="sold-count">0</span></div>
+            <div class="qty-wrapper"><span>Jumlah:</span><input type="number" id="qty-bp" value="1" min="1"></div>
+            <button onclick="pesanWA('Ayam Geprek Blackpepper', 24000, 'qty-bp', 'sold-bp')">Pesan Sekarang</button>
+        </div>
+
+        <!-- 7. Sambal Ijo -->
+        <div class="card">
+            <img src="ayam geprek sambal  hijau.png">
+            <h3>Ayam Geprek Sambal Ijo</h3>
+            <div class="harga">Rp 22.000</div>
+            <div class="terjual-label">Terjual: <span id="sold-ijo" class="sold-count">0</span></div>
+            <div class="qty-wrapper"><span>Jumlah:</span><input type="number" id="qty-ijo" value="1" min="1"></div>
+            <button onclick="pesanWA('Ayam Geprek Sambal Ijo', 22000, 'qty-ijo', 'sold-ijo')">Pesan Sekarang</button>
+        </div>
+
+        <!-- 8. Telur Asin -->
+        <div class="card">
+            <img src="ayam geprek telur asin.png">
+            <h3>Ayam Geprek Telur Asin</h3>
+            <div class="harga">Rp 26.000</div>
+            <div class="terjual-label">Terjual: <span id="sold-egg" class="sold-count">0</span></div>
+            <div class="qty-wrapper"><span>Jumlah:</span><input type="number" id="qty-egg" value="1" min="1"></div>
+            <button onclick="pesanWA('Ayam Geprek Telur Asin', 26000, 'qty-egg', 'sold-egg')">Pesan Sekarang</button>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <!-- Kolom 1: Nama Toko -->
+        <div class="footer-col">
+            <h3 style="color: #FFD700;">Geprek Chicken Premium Store</h3>
+            <p>Menyajikan kualitas rasa premium untuk semua pelanggan.</p>
+        </div>
+        
+        <!-- Kolom 2: Navigasi Cepat -->
+        <div class="footer-col">
+            <h3>Navigasi</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><a href="index2.html" style="color: #ddd; text-decoration: none;">Home</a></li>
+                <li><a href="menu.html" style="color: #ddd; text-decoration: none;">Menu</a></li>
+                <li><a href="kontak.html" style="color: #ddd; text-decoration: none;">Contact</a></li>
+            </ul>
+        </div>
+        
+        <!-- Kolom 3: Alamat -->
+        <div class="footer-col">
+            <h3>Lokasi</h3>
+            <p>Jl. KH Ahmad Dahlan, Dusun Tambakrejo RT 003 RW 002</p>
+        </div>
+    </div>
+    
+    <!-- Bagian Hak Cipta -->
+    <div class="footer-bottom">
+        <p>© 2026 Geprek Chicken Premium Store | Dibuat oleh Febri</p>
+    </div>
+</footer>
+
+<script>
+function loadSoldData() {
+    const soldCounts = document.querySelectorAll('.sold-count');
+    soldCounts.forEach(span => {
+        const savedValue = localStorage.getItem(span.id);
+        if (savedValue) { span.textContent = parseInt(savedValue).toLocaleString('id-ID'); }
+    });
+}
+
+function pesanWA(nama, harga, idInput, idSoldDisplay) {
+    let qty = parseInt(document.getElementById(idInput).value);
+    if (qty < 1 || isNaN(qty)) { alert("Minimal 1 porsi"); return; }
+
+    let currentSold = parseInt(localStorage.getItem(idSoldDisplay)) || 0;
+    localStorage.setItem(idSoldDisplay, currentSold + qty);
+
+    let incomeKey = "income-" + idSoldDisplay;
+    let currentProductIncome = parseInt(localStorage.getItem(incomeKey)) || 0;
+    let addedIncome = harga * qty;
+    localStorage.setItem(incomeKey, currentProductIncome + addedIncome);
+
+    let totalPendapatanLama = parseInt(localStorage.getItem('totalPendapatan')) || 0;
+    localStorage.setItem('totalPendapatan', totalPendapatanLama + addedIncome);
+
+    document.getElementById(idSoldDisplay).textContent = (currentSold + qty).toLocaleString('id-ID');
+
+    let no = "6287813154100";
+    let pesan = `Halo, saya mau pesan:\n*Menu:* ${nama}\n*Jumlah:* ${qty} porsi\n*Total:* Rp ${addedIncome.toLocaleString('id-ID')}`;
+    window.open(`https://wa.me/${no}?text=${encodeURIComponent(pesan)}`, '_blank');
+}
+
+window.onload = loadSoldData;
+</script>
+
+<script>
+function setActiveNav() {
+    // Mengambil semua link di dalam navigasi
+    const navLinks = document.querySelectorAll('nav a');
+    // Mengambil nama file dari URL saat ini
+    const currentLocation = window.location.pathname.split("/").pop();
+
+    navLinks.forEach(link => {
+        // Jika atribut href sama dengan nama file saat ini, tambahkan class 'active'
+        if (link.getAttribute('href') === currentLocation) {
+            link.classList.add('active');
+        }
+        
+        // Kasus khusus jika di halaman utama tapi URL hanya "/"
+        if (currentLocation === "" && link.getAttribute('href') === "index2.html") {
+            link.classList.add('active');
+        }
+    });
+}
+
+function loadSoldData() {
+    const soldCounts = document.querySelectorAll('.sold-count');
+    soldCounts.forEach(span => {
+        const savedValue = localStorage.getItem(span.id);
+        if (savedValue) { span.textContent = parseInt(savedValue).toLocaleString('id-ID'); }
+    });
+}
+
+// Jalankan kedua fungsi saat halaman dimuat
+window.onload = function() {
+    loadSoldData();
+    setActiveNav();
+};
+</script>
+
+</body>
+</html>

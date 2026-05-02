@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Kami - Geprek Chicken Premium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <img src="logo_ayam_geprek-removebg-preview.png">
+            <span>Geprek Chicken Premium Store</span>
+        </div>
+        <nav>
+            <a href="index2.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="kontak.html">Contact</a>
+            <a href="login.html" class="login-btn">Login</a>
+        </nav>
+    </div>
+</header>
+
+<section class="kontak" style="padding: 100px 20px; text-align: center;">
+    <h2>Hubungi Kami</h2>
+    <p>Pesan sekarang dan nikmati ayam geprek terbaik!</p>
+    <div style="margin-top: 30px;">
+        <p>📍 Jl. KH Ahmad Dahlan, Dusun Tambakrejo RT 003 RW 002</p>
+        <p>📱 WhatsApp: 0878-1315-4100</p>
+        <button onclick="window.open('https://wa.me/6287813154100')" style="padding: 12px 25px; background: #25D366; color: white; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; margin-top: 20px;">Chat WhatsApp</button>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <h3 style="color: #FFD700;">Geprek Chicken Premium Store
+            </h3>
+            <p>Terima kasih telah berkunjung.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Navigasi</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li><a href="index2.html" style="color: #ddd; text-decoration: none;">Home</a></li>
+                <li><a href="menu.html" style="color: #ddd; text-decoration: none;">Menu</a></li>
+                <li><a href="kontak.html" style="color: #ddd; text-decoration: none;">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Lokasi</h3>
+            <p>Jl. KH Ahmad Dahlan, Dusun Tambakrejo RT 003 RW 002</p>
+        </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Geprek Chicken Premium Store | Dibuat oleh Febri</p></div>
+</footer>
+
+<script>
+    // Mengambil semua link di dalam navigasi
+    const navLinks = document.querySelectorAll('nav a');
+    // Mengambil nama file dari URL saat ini (contoh: index2.html)
+    const currentLocation = window.location.pathname.split("/").pop();
+
+    navLinks.forEach(link => {
+        // Jika atribut href sama dengan nama file saat ini, tambahkan class 'active'
+        if (link.getAttribute('href') === currentLocation) {
+            link.classList.add('active');
+        }
+        
+        // Kasus khusus jika user di halaman utama tapi URL hanya "/"
+        if (currentLocation === "" && link.getAttribute('href') === "index2.html") {
+            link.classList.add('active');
+        }
+    });
+</script>
+
+</body>
+</html>

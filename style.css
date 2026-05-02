@@ -1,0 +1,376 @@
+/* RESET & DASAR */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #FAF7F2;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* NAVBAR */
+header {
+    background: #7B1E1E;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    height: 80px;
+    position: relative;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.logo img {
+    height: 70px;
+    width: auto;
+    position: relative;
+    top: 1px;
+}
+
+/* MENU NAVIGASI */
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 5px;
+}
+
+nav a:hover {
+    opacity: 0.7;
+}
+
+/* STYLE UNTUK MENU AKTIF (GARIS KUNING) */
+nav a.active {
+    border-bottom: 2px solid #FFD700;
+    color: #FFD700;
+    font-weight: 600;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 70vh;
+    background-image: url("background ayam geprek.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.45);
+}
+
+.hero h1 { font-size: 50px; position: relative; z-index: 2; }
+.hero p { margin: 10px 0 20px; position: relative; z-index: 2; }
+.hero .btn {
+    padding: 12px 25px; border: none; background: white;
+    color: #7B1E1E; font-weight: bold; border-radius: 30px;
+    cursor: pointer; position: relative; z-index: 2;
+}
+
+/* MENU SECTION */
+.menu-section { padding: 80px; }
+.menu-section h2 { text-align: center; margin-bottom: 40px; }
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+/* CARD PRODUK */
+.card {
+    background: #fff3da;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card h3 { color: #7B1E1E; margin: 15px 0 5px; }
+
+/* DETAIL PRODUK (ISI PAKET) */
+.detail-produk {
+    text-align: left;
+    margin: 10px 0;
+    flex-grow: 1;
+}
+
+.detail-produk p {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #7B1E1E;
+}
+
+.detail-produk ul { list-style: none; padding: 0; margin: 0; }
+.detail-produk ul li {
+    font-size: 13px; color: #555; margin-bottom: 3px;
+    display: flex; align-items: center;
+}
+.detail-produk ul li::before {
+    content: "✔"; color: #25D366; margin-right: 8px; font-size: 12px;
+}
+
+.harga { font-weight: bold; margin: 10px 0; color: #333; }
+.terjual-label { font-size: 12px; color: #666; margin-bottom: 8px; font-style: italic; }
+
+/* INPUT JUMLAH QTY */
+.qty-wrapper {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; margin: 10px 0 15px; font-size: 14px;
+}
+.qty-wrapper input {
+    width: 55px; padding: 5px; border-radius: 5px;
+    border: 1px solid #ccc; text-align: center;
+}
+
+.card button {
+    padding: 10px 20px; background: #7B1E1E; color: white;
+    border: none; border-radius: 25px; cursor: pointer; font-weight: bold;
+}
+
+/* VISITOR COUNT */
+.visitor-count {
+    background: linear-gradient(135deg, #7B1E1E 0%, #8f1e1e 100%);
+    padding: 80px 20px; text-align: center; color: white;
+}
+
+.visitor-card {
+    max-width: 600px; margin: 0 auto; background: rgba(255, 255, 255, 0.1);
+    padding: 60px 40px; border-radius: 20px; backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.visitor-number { font-size: 72px; font-weight: bold; color: #FFD700; }
+
+/* FOOTER */
+.footer { background: #7B1E1E; color: white; padding: 60px; }
+.footer-container {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px;
+}
+.footer-col h3 { margin-bottom: 15px; }
+.footer-col ul { list-style: none; padding: 0; }
+.footer-col ul li { margin-bottom: 10px; cursor: pointer; }
+.footer-col ul li:hover { color: #FFD700; }
+.footer-bottom {
+    margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px; text-align: center; color: #ccc;
+}
+
+/* KONTAK PAGE */
+.kontak-page { padding: 100px 20px; text-align: center; background: #FAF7F2; }
+.kontak-container { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 40px; }
+.info-box { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 250px; }
+.btn-wa { background: #25D366; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+/* --- STYLE KHUSUS DASHBOARD (index2.html) --- */
+
+/* Container Utama Statistik */
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 60px 20px;
+    background: #7B1E1E;
+}
+
+.stats-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    color: white;
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.stats-box:hover {
+    transform: translateY(-5px);
+}
+
+/* Styling Angka & Pendapatan */
+.visitor-number { 
+    font-size: 50px; 
+    font-weight: bold; 
+    color: #FFD700; 
+    display: block; 
+}
+
+.income-amount { 
+    font-size: 32px; 
+    font-weight: bold; 
+    color: #25D366; 
+    margin: 15px 0; 
+    display: block; 
+}
+
+/* Styling Diagram Otomatis */
+.btn-reset {
+    background: none; 
+    border: 1px solid rgba(255,255,255,0.3); 
+    color: #ddd;
+    padding: 5px 10px; 
+    font-size: 10px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    margin-top: 15px;
+}
+
+.btn-reset:hover { 
+    background: rgba(255,255,255,0.1); 
+}
+
+/* --- SECTION KENAPA MEMILIH KAMI (DASHBOARD) --- */
+.why-choose-us {
+    padding: 80px 20px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.why-choose-us h2 {
+    color: #7B1E1E;
+    margin-bottom: 40px;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.features-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: #FAF7F2;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    flex: 1;
+    min-width: 280px;
+    max-width: 350px;
+    transition: 0.3s;
+    border-top: 5px solid #FFD700; /* Aksen Kuning Emas */
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(123, 30, 30, 0.15);
+}
+
+.feature-card h3 {
+    color: #7B1E1E;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.feature-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+
+/* Styling Diagram Vertikal (Ke Atas) */
+#chartList { 
+    margin-top: 20px; 
+    display: flex; 
+    justify-content: space-around; /* Menyebar bar secara horizontal */
+    align-items: flex-end;         /* Agar bar mulai dari bawah ke atas */
+    gap: 10px; 
+    height: 200px;                 /* Tinggi area diagram */
+    padding-bottom: 30px;          /* Ruang untuk label di bawah */
+}
+
+.chart-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.bar-bg-vertical { 
+    background: rgba(255, 255, 255, 0.2); 
+    width: 30px;                   /* Lebar bar */
+    height: 100%;                  /* Tinggi maksimal */
+    border-radius: 5px 5px 0 0; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;     /* Isi bar dari bawah */
+}
+
+.bar-fill-vertical { 
+    background: #FFD700; 
+    width: 100%; 
+    height: 0%;                    /* Akan diatur oleh JS */
+    transition: height 1s ease-in-out; 
+}
+
+.chart-label-vertical { 
+    font-size: 10px; 
+    margin-top: 8px; 
+    color: white;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.count-label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #FFD700;
+    margin-bottom: 5px;
+}
+

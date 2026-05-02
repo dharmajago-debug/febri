@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Geprek Chicken Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: #7B1E1E; display: flex; flex-direction: column; min-height: 100vh; }
+        .content { flex: 1; display: flex; justify-content: center; align-items: center; }
+        .login-box { background: white; padding: 40px; border-radius: 15px; width: 300px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .login-box input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+        .login-box button { width: 100%; padding: 12px; background: #7B1E1E; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo"><span>Geprek Chicken Premium Store</span></div>
+        <nav>
+            <a href="index2.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="kontak.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<div class="content">
+    <div class="login-box">
+        <h2>Login</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Masuk</button>
+        <p id="error" style="color:red; margin-top:10px;"></p>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-bottom"><p>© 2026 Ayam Geprek Premium</p></div>
+</footer>
+
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+    if(user === "febri kurniawan" && pass === "1234"){
+        alert("Login berhasil!");
+        window.location.href = "index2.html";
+    } else {
+        document.getElementById("error").innerText = "Username atau password salah!";
+    }
+}
+</script>
+
+<script>
+    // Mengambil semua link di dalam navigasi
+    const navLinks = document.querySelectorAll('nav a');
+    // Mengambil nama file dari URL saat ini (contoh: index2.html)
+    const currentLocation = window.location.pathname.split("/").pop();
+
+    navLinks.forEach(link => {
+        // Jika atribut href sama dengan nama file saat ini, tambahkan class 'active'
+        if (link.getAttribute('href') === currentLocation) {
+            link.classList.add('active');
+        }
+        
+        // Kasus khusus jika user di halaman utama tapi URL hanya "/"
+        if (currentLocation === "" && link.getAttribute('href') === "index2.html") {
+            link.classList.add('active');
+        }
+    });
+</script>
+
+</body>
+</html>
